@@ -53,7 +53,7 @@ export function SearchFilterBar({ query, setQuery, category, setCategory, sort, 
           </div>
         </div>
 
-        <div className="-mx-5 flex flex-1 snap-x items-center gap-6 overflow-x-auto overscroll-x-contain pl-8 pr-5 [-ms-overflow-style:none] [scrollbar-width:none] sm:-mx-8 sm:pl-11 sm:pr-8 lg:mx-0 lg:flex-wrap lg:overflow-visible lg:pl-3 lg:pr-0 [&::-webkit-scrollbar]:hidden" role="group" aria-label="Categoría">
+        <div className="-mx-5 flex flex-1 snap-x items-center gap-6 overflow-x-auto overscroll-x-contain scroll-pl-8 scroll-pr-5 pl-8 pr-5 [-ms-overflow-style:none] [scrollbar-width:none] sm:-mx-8 sm:scroll-pl-11 sm:scroll-pr-8 sm:pl-11 sm:pr-8 lg:mx-0 lg:flex-wrap lg:overflow-visible lg:pl-3 lg:pr-0 [&::-webkit-scrollbar]:hidden" role="group" aria-label="Categoría">
           {["All", ...CATEGORIES].map((c) => {
             const active = category === c;
             const label = c === "All" ? "Todos" : CATEGORY_LABEL[c as Category];
