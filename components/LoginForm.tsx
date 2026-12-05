@@ -1,0 +1,94 @@
+"use client";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { motion } from "motion/react";
+import { useStore } from "@/lib/store";
+import { Wordmark } from "@/components/storefront/TopNav";
+import { Eye, EyeOff } from "@/components/ui/Icons";
+
+const DEMO = { email: "admin@form.store", password: "demo1234" };
+
+export function LoginForm() {
+  const router = useRouter();
+  const { signIn } = useStore();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [show, setShow] = useState(false);
+  const [touched, setTouched] = useState({ email: false, password: false });
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  const emailErr = touched.email && !/^\S+@\S+\.\S+$/.test(email) ? "Enter a valid email address." : "";
+  const pwErr = touched.password && password.length < 6 ? "Password must be at least 6 characters." : "";
+
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setTouched({ email: true, password: true });
+    setError("");
+    if (!/^\S+@\S+\.\S+$/.test(email) || password.length < 6) return;
+    setBusy(true);
+    setTimeout(() => {
+      if (email.toLowerCase() === DEMO.email && password === DEMO.password) {
+        signIn(email.toLowerCase());
+        router.push("/dashboard");
+      } else {
+        setBusy(false);
+        setError("Incorrect email or password.");
+      }
+    }, 450);
+  };
+
+  const field = (bad: boolean) =>
+    `mt-1.5 h-12 w-full rounded-xl border bg-white px-4 text-[16px] outline-none transition-shadow focus:ring-2 ${bad ? "border-danger focus:ring-danger/40" : "border-hairline focus:ring-accent"}`;
+
+  return (
+    <main className="grid min-h-dvh place-items-center bg-surface px-5 py-12">
+      <motion.div
+        initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}
+        transition={{ type: "spring", stiffness: 300, damping: 34 }}
+        className="w-full max-w-[400px]"
+      >
+        <div className="mb-8 text-center"><Wordmark className="text-[24px]" /></div>
+        <form onSubmit={submit} noValidate className="rounded-3xl bg-white p-8 shadow-[0_0_0_1px_rgba(0,0,0,0.06)]">
+          <h1 className="display text-[26px] font-semibold">Sign in</h1>
+          <p className="mt-1 text-[14px] text-muted">Manage your catalog and orders.</p>
+
+          <div className="mt-6">
+            <label htmlFor="email" className="text-[13px] font-medium">Email</label>
+            <input id="email" type="email" autoComplete="email" value={email}
+              onChange={(e) => setEmail(e.target.value)} onBlur={() => setTouched((t) => ({ ...t, email: true }))}
+              aria-invalid={!!emailErr} aria-describedby={emailErr ? "email-err" : undefined} className={field(!!emailErr)} />
+            {emailErr && <p id="email-err" className="mt-1.5 text-[13px] text-danger">{emailErr}</p>}
+          </div>
+
+          <div className="mt-4">
+            <label htmlFor="password" className="text-[13px] font-medium">Password</label>
+            <div className="relative">
+              <input id="password" type={show ? "text" : "password"} autoComplete="current-password" value={password}
+                onChange={(e) => setPassword(e.target.value)} onBlur={() => setTouched((t) => ({ ...t, password: true }))}
+                aria-invalid={!!pwErr} aria-describedby={pwErr ? "pw-err" : undefined} className={`${field(!!pwErr)} pr-12`} />
+              <button type="button" onClick={() => setShow((s) => !s)} aria-label={show ? "Hide password" : "Show password"} aria-pressed={show}
+                className="absolute right-2 top-[calc(50%+3px)] grid size-9 -translate-y-1/2 place-items-center rounded-full text-muted hover:text-ink">
+                {show ? <EyeOff /> : <Eye />}
+              </button>
+            </div>
+            {pwErr && <p id="pw-err" className="mt-1.5 text-[13px] text-danger">{pwErr}</p>}
+          </div>
+
+          {error && <p role="alert" className="mt-4 rounded-xl bg-danger/10 px-4 py-3 text-[13px] text-danger">{error}</p>}
+
+          <button type="submit" disabled={busy}
+            className="mt-6 h-12 w-full rounded-full bg-accent text-[15px] font-medium text-white transition-[background-color,transform] hover:bg-accent-hover active:scale-[0.98] disabled:opacity-70">
+            {busy ? "Signing in…" : "Sign in"}
+          </button>
+
+          <button type="button" onClick={() => { setEmail(DEMO.email); setPassword(DEMO.password); setError(""); }}
+            className="mt-3 w-full text-center text-[13px] text-accent hover:underline">
+            Use demo credentials
+          </button>
+        </form>
+        <p className="mt-6 text-center text-[13px] text-muted">Demo: {DEMO.email} / {DEMO.password}</p>
+      </motion.div>
+    </main>
+  );
+}

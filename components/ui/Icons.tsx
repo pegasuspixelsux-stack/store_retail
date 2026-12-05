@@ -1,0 +1,14 @@
+type P = { className?: string };
+const base = { width: 20, height: 20, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
+export const Bag = ({ className }: P) => (<svg {...base} className={className}><path d="M6 8h12l-1 12H7L6 8Z" /><path d="M9 8V7a3 3 0 0 1 6 0v1" /></svg>);
+export const Menu = ({ className }: P) => (<svg {...base} className={className}><path d="M4 8h16M4 16h16" /></svg>);
+export const Close = ({ className }: P) => (<svg {...base} className={className}><path d="M6 6l12 12M18 6 6 18" /></svg>);
+export const Search = ({ className }: P) => (<svg {...base} className={className}><circle cx="11" cy="11" r="6.5" /><path d="m20 20-4.2-4.2" /></svg>);
+export const User = ({ className }: P) => (<svg {...base} className={className}><circle cx="12" cy="8" r="3.5" /><path d="M5 20c.8-3.4 3.4-5 7-5s6.2 1.6 7 5" /></svg>);
+export const Plus = ({ className }: P) => (<svg {...base} className={className}><path d="M12 5v14M5 12h14" /></svg>);
+export const Minus = ({ className }: P) => (<svg {...base} className={className}><path d="M5 12h14" /></svg>);
+export const Eye = ({ className }: P) => (<svg {...base} className={className}><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z" /><circle cx="12" cy="12" r="3" /></svg>);
+export const EyeOff = ({ className }: P) => (<svg {...base} className={className}><path d="M3 3l18 18" /><path d="M10.6 5.6A10 10 0 0 1 12 5.5c6.4 0 10 6.5 10 6.5a17 17 0 0 1-3.2 3.9M6.5 7.2A16.5 16.5 0 0 0 2 12s3.6 6.5 10 6.5c1.5 0 2.8-.3 4-.9" /><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2" /></svg>);
+export const Chevron = ({ className }: P) => (<svg {...base} className={className}><path d="m6 9 6 6 6-6" /></svg>);
+export const Check = ({ className }: P) => (<svg {...base} className={className}><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>);
+export const Trash = ({ className }: P) => (<svg {...base} className={className}><path d="M4 7h16M9 7V4.5h6V7M6.5 7l.8 12.5h9.4L17.5 7" /></svg>);
