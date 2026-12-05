@@ -8,9 +8,9 @@ const field = "mt-1.5 w-full rounded-xl border border-hairline bg-white px-4 tex
 /** Labelled block with a top line below lg. Always open; only the whole section collapses on mobile. */
 function Block({ id, title, children, className = "", desktopLabel = true }: { id: string; title: string; children: React.ReactNode; className?: string; desktopLabel?: boolean }) {
   return (
-    <div className={`border-t border-hairline pt-4 lg:border-0 lg:pt-0 ${className}`}>
+    <div className={`border-t border-hairline px-3 pt-5 lg:border-0 lg:px-0 lg:pt-0 ${className}`}>
       <h3 className={`mb-2 text-[12px] font-semibold uppercase tracking-wider text-muted lg:mb-3 ${desktopLabel ? "" : "lg:hidden"}`}>{title}</h3>
-      <div id={id} className="pb-4 lg:pb-0">{children}</div>
+      <div id={id} className="pb-5 lg:pb-0">{children}</div>
     </div>
   );
 }
@@ -41,7 +41,7 @@ export function ContactSection() {
       <div className="border-t border-hairline lg:border-0">
       <h2 className="lg:hidden">
         <button type="button" onClick={() => setAll((o) => !o)} aria-expanded={all} aria-controls="contact-body"
-          className="flex min-h-11 w-full items-center justify-between gap-4 py-2 text-left text-[16px] font-semibold">
+          className="flex min-h-12 w-full items-center justify-between gap-4 px-3 py-3 text-left text-[16px] font-semibold lg:min-h-0 lg:px-0">
           Contacto
           <Chevron className={`size-5 shrink-0 text-muted transition-transform duration-300 motion-reduce:transition-none ${all ? "rotate-180" : ""}`} />
         </button>
@@ -51,7 +51,7 @@ export function ContactSection() {
       <div className={`lg:grid lg:gap-20 ${canSend ? "lg:grid-cols-2" : ""}`}>
         <div>
           <h2 className="hidden display text-[40px] font-semibold leading-tight tracking-tight text-balance lg:block">Contacto</h2>
-          <p className="mb-2 mt-0 max-w-[30ch] text-balance text-[15px] leading-relaxed text-muted sm:max-w-[34ch] sm:text-[17px] lg:mb-10">¿Dudas sobre un pedido o un producto? Respondemos en un día hábil.</p>
+          <p className="mb-4 mt-0 max-w-[30ch] px-3 lg:px-0 text-balance text-[15px] leading-relaxed text-muted sm:max-w-[34ch] sm:text-[17px] lg:mb-10">¿Dudas sobre un pedido o un producto? Respondemos en un día hábil.</p>
           <div className="lg:space-y-10">
           {address && <Block id="ct-loc" title="Ubicación"><p className="whitespace-pre-line text-[16px]">{address}</p></Block>}
           {hours && <Block id="ct-hrs" title="Horario"><p className="whitespace-pre-line text-[16px] tabular-nums">{hours}</p></Block>}
@@ -78,8 +78,8 @@ export function ContactSection() {
               <textarea id="ct-msg" rows={4} value={msg} onChange={(e) => { setMsg(e.target.value); setErr(""); }} aria-invalid={!!err} aria-describedby={err ? "ct-err" : undefined} className={`${field} py-3`} />
               {err && <p id="ct-err" role="alert" className="mt-1.5 text-[13px] text-danger">{err}</p>}
               <div className="mt-5 flex flex-col gap-2 sm:flex-row">
-                {email && <button type="button" onClick={() => send("email")} className="h-12 flex-1 rounded-full bg-accent text-[15px] font-medium text-white transition-[background-color,transform] hover:bg-accent-hover active:scale-[0.98]">Enviar por email</button>}
-                {wa && <button type="button" onClick={() => send("wa")} className="h-12 flex-1 rounded-full bg-surface text-[15px] font-medium transition-[background-color,transform] hover:bg-black/5 active:scale-[0.98]">Enviar por WhatsApp</button>}
+                {email && <button type="button" onClick={() => send("email")} className="h-24 flex-1 rounded-full lg:h-12 bg-accent text-[15px] font-medium text-white transition-[background-color,transform] hover:bg-accent-hover active:scale-[0.98]">Enviar por email</button>}
+                {wa && <button type="button" onClick={() => send("wa")} className="h-24 flex-1 rounded-full lg:h-12 bg-surface text-[15px] font-medium transition-[background-color,transform] hover:bg-black/5 active:scale-[0.98]">Enviar por WhatsApp</button>}
               </div>
               <p className="mt-3 text-[12px] text-muted">Abre tu app de email o WhatsApp con el mensaje listo para enviar.</p>
             </form>
