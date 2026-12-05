@@ -17,27 +17,27 @@ function Card({ p, onOpen }: { p: Product; onOpen: (p: Product) => void }) {
       layout="position"
       initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.97 }}
       transition={{ type: "spring", stiffness: 420, damping: 40 }}
-      className="group"
+      className="group flex flex-col"
     >
-      <button onClick={() => onOpen(p)} className="block w-full text-left" aria-label={`Ver ${p.name}`}>
+      <button onClick={() => onOpen(p)} className="block w-full flex-1 text-left" aria-label={`Ver ${p.name}`}>
         <div className="relative aspect-square overflow-hidden rounded-2xl bg-wisteria-100">
           <ProductImage p={p} artClassName="p-[10%]" className="transition-transform duration-500 ease-out group-hover:scale-[1.05] motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
           {sold && <span className="absolute left-3 top-3 rounded-full bg-white px-2.5 py-1 text-[12px] font-medium text-muted">Agotado</span>}
           {!sold && settings.showLowStockBadge && p.stock <= settings.lowStockThreshold && <span className="absolute left-3 top-3 rounded-full bg-white px-2.5 py-1 text-[12px] font-medium text-warn">Quedan {p.stock}</span>}
         </div>
-        <div className="mt-3 px-1">
-          <h3 className="text-[16px] font-semibold leading-snug">{p.name}</h3>
-          <p className="mt-0.5 line-clamp-1 text-[14px] text-muted">{p.subtitle}</p>
+        <div className="mt-2 min-h-[4.6rem] px-1.5 sm:mt-3 sm:min-h-[4.1rem] sm:px-1">
+          <h3 className="text-[17px] font-semibold leading-[1.15] sm:text-[16px] sm:leading-snug"><span>{p.name}</span></h3>
+          <p className="mt-0 line-clamp-2 min-h-[2.1rem] text-[13px] leading-[1.3] text-muted sm:mt-0.5 sm:text-[14px] sm:leading-snug sm:line-clamp-1 sm:min-h-0">{p.subtitle}</p>
         </div>
       </button>
-      <div className="mt-2.5 flex items-center justify-between gap-2 px-1">
-        <span className="text-[16px] font-medium tabular-nums">{money(p.price)}</span>
+      <div className="mt-0.5 flex items-center justify-between gap-2 px-1.5 sm:mt-2.5 sm:px-1">
+        <span className="text-[15px] font-medium tabular-nums sm:text-[16px]">{money(p.price)}</span>
         <button
           onClick={() => addToCart(p.id)} disabled={sold}
           aria-label={`Agregar ${p.name} al carrito`}
-          className="flex h-9 items-center gap-1 rounded-full bg-accent pl-3 pr-3.5 text-[13px] font-medium text-white transition-[background-color,transform] hover:bg-accent-hover active:scale-[0.96] disabled:bg-surface disabled:text-muted disabled:active:scale-100"
+          className="flex size-10 shrink-0 items-center justify-center gap-1 rounded-full bg-accent text-[13px] sm:h-9 sm:w-auto sm:pl-3 sm:pr-3.5 font-medium text-white transition-[background-color,transform] hover:bg-accent-hover active:scale-[0.96] disabled:bg-surface disabled:text-muted disabled:active:scale-100"
         >
-          <Plus className="size-4" /> Agregar
+          <Plus className="size-5 sm:size-4" /><span className="hidden sm:inline">Agregar</span>
         </button>
       </div>
     </motion.li>
@@ -82,7 +82,7 @@ export function ProductGrid({ items, onOpen, onReset }: { items: Product[]; onOp
         </div>
       </div>
       <LayoutGroup>
-        <ul className={`grid gap-x-2 gap-y-5 sm:gap-x-6 sm:gap-y-14 lg:grid-cols-3 xl:grid-cols-4 ${cols === 1 ? "grid-cols-1" : "grid-cols-2"}`}>
+        <ul className={`grid gap-x-2 gap-y-3 sm:gap-x-6 sm:gap-y-14 lg:grid-cols-3 xl:grid-cols-4 ${cols === 1 ? "grid-cols-1" : "grid-cols-2"}`}>
           <AnimatePresence mode="popLayout" initial={false}>
             {items.slice(start, end).map((p) => <Card key={p.id} p={p} onOpen={onOpen} />)}
           </AnimatePresence>
