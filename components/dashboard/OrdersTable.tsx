@@ -3,8 +3,9 @@ import { useStore } from "@/lib/store";
 import { money } from "@/lib/format";
 import type { OrderStatus } from "@/lib/products";
 
+const STATUS_LABEL: Record<OrderStatus, string> = { Pending: "Pendiente", Shipped: "Enviado", Fulfilled: "Entregado" };
 const STATUSES: OrderStatus[] = ["Pending", "Shipped", "Fulfilled"];
-const tone: Record<OrderStatus, string> = { Pending: "text-warn bg-warn/10", Shipped: "text-accent bg-accent/10", Fulfilled: "text-success bg-success/10" };
+const tone: Record<OrderStatus, string> = { Pending: "text-warn bg-warn/10", Shipped: "text-accent-ink bg-accent/10", Fulfilled: "text-success bg-success/10" };
 
 export function OrdersTable({ limit }: { limit?: number }) {
   const { orders, setOrderStatus } = useStore();
@@ -14,7 +15,7 @@ export function OrdersTable({ limit }: { limit?: number }) {
       <table className="w-full min-w-[560px] text-left text-[14px]">
         <thead className="text-[12px] uppercase tracking-wider text-muted">
           <tr className="border-b border-hairline">
-            {["Order", "Customer", "Items", "Total", "Status"].map((h) => <th key={h} scope="col" className="px-5 py-3 font-medium">{h}</th>)}
+            {["Pedido", "Cliente", "Artículos", "Total", "Estado"].map((h) => <th key={h} scope="col" className="px-5 py-3 font-medium">{h}</th>)}
           </tr>
         </thead>
         <tbody>
@@ -25,9 +26,9 @@ export function OrdersTable({ limit }: { limit?: number }) {
               <td className="px-5 py-3.5 tabular-nums">{o.items}</td>
               <td className="px-5 py-3.5 tabular-nums">{money(o.total)}</td>
               <td className="px-5 py-3.5">
-                <select value={o.status} onChange={(e) => setOrderStatus(o.id, e.target.value as OrderStatus)} aria-label={`Status for order ${o.id}`}
+                <select value={o.status} onChange={(e) => setOrderStatus(o.id, e.target.value as OrderStatus)} aria-label={`Estado del pedido ${o.id}`}
                   className={`h-8 appearance-none rounded-full px-3 text-[13px] font-medium outline-none focus:ring-2 focus:ring-accent ${tone[o.status]}`}>
-                  {STATUSES.map((s) => <option key={s}>{s}</option>)}
+                  {STATUSES.map((s) => <option key={s} value={s}>{STATUS_LABEL[s]}</option>)}
                 </select>
               </td>
             </tr>

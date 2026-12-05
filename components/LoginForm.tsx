@@ -17,8 +17,8 @@ export function LoginForm() {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
-  const emailErr = touched.email && !/^\S+@\S+\.\S+$/.test(email) ? "Enter a valid email address." : "";
-  const pwErr = touched.password && password.length < 6 ? "Password must be at least 6 characters." : "";
+  const emailErr = touched.email && !/^\S+@\S+\.\S+$/.test(email) ? "Ingresá un email válido." : "";
+  const pwErr = touched.password && password.length < 6 ? "La contraseña debe tener al menos 6 caracteres." : "";
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -31,7 +31,7 @@ export function LoginForm() {
         router.push("/dashboard");
       } else {
         setBusy(false);
-        setError("Incorrect email or password.");
+        setError("Email o contraseña incorrectos.");
       }
     }, 450);
   };
@@ -48,8 +48,8 @@ export function LoginForm() {
       >
         <div className="mb-8 text-center"><Wordmark className="text-[24px]" /></div>
         <form onSubmit={submit} noValidate className="rounded-3xl bg-white p-8 shadow-[0_0_0_1px_rgba(0,0,0,0.06)]">
-          <h1 className="display text-[26px] font-semibold">Sign in</h1>
-          <p className="mt-1 text-[14px] text-muted">Manage your catalog and orders.</p>
+          <h1 className="display text-[26px] font-semibold">Iniciar sesión</h1>
+          <p className="mt-1 text-[14px] text-muted">Gestioná tu catálogo y tus pedidos.</p>
 
           <div className="mt-6">
             <label htmlFor="email" className="text-[13px] font-medium">Email</label>
@@ -60,12 +60,12 @@ export function LoginForm() {
           </div>
 
           <div className="mt-4">
-            <label htmlFor="password" className="text-[13px] font-medium">Password</label>
+            <label htmlFor="password" className="text-[13px] font-medium">Contraseña</label>
             <div className="relative">
               <input id="password" type={show ? "text" : "password"} autoComplete="current-password" value={password}
                 onChange={(e) => setPassword(e.target.value)} onBlur={() => setTouched((t) => ({ ...t, password: true }))}
                 aria-invalid={!!pwErr} aria-describedby={pwErr ? "pw-err" : undefined} className={`${field(!!pwErr)} pr-12`} />
-              <button type="button" onClick={() => setShow((s) => !s)} aria-label={show ? "Hide password" : "Show password"} aria-pressed={show}
+              <button type="button" onClick={() => setShow((s) => !s)} aria-label={show ? "Ocultar contraseña" : "Mostrar contraseña"} aria-pressed={show}
                 className="absolute right-2 top-[calc(50%+3px)] grid size-9 -translate-y-1/2 place-items-center rounded-full text-muted hover:text-ink">
                 {show ? <EyeOff /> : <Eye />}
               </button>
@@ -77,11 +77,11 @@ export function LoginForm() {
 
           <button type="submit" disabled={busy}
             className="mt-6 h-12 w-full rounded-full bg-accent text-[15px] font-medium text-white transition-[background-color,transform] hover:bg-accent-hover active:scale-[0.98] disabled:opacity-70">
-            {busy ? "Signing in…" : "Sign in"}
+            {busy ? "Ingresando…" : "Ingresar"}
           </button>
 
           <div className="mt-5 border-t border-hairline pt-4">
-            <p className="text-[12px] text-muted">Demo accounts (password {DEMO_PASSWORD})</p>
+            <p className="text-[12px] text-muted">Cuentas de demostración (contraseña {DEMO_PASSWORD})</p>
             <div className="mt-2 flex flex-wrap gap-2">
               {DEMO_ACCOUNTS.map((a) => (
                 <button key={a.email} type="button" onClick={() => { setEmail(a.email); setPassword(DEMO_PASSWORD); setError(""); }}

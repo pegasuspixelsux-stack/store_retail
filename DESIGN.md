@@ -37,3 +37,22 @@ Verify contrast ≥ 4.5:1 for text; define light and dark if both are supported.
 
 ## 7. Do / Don't
 - Do reuse tokens; don't hardcode hex values or px outside the scale.
+
+
+## Palette (blue scales)
+
+Source scales (50-950) live in `app/globals.css` as `--color-twilight-*`, `--color-steel-*`, `--color-baltic-*`, `--color-denim-*`, `--color-wisteria-*` (Tailwind: `bg-twilight-800`, `text-wisteria-600`, ...).
+
+| Token | Value | From |
+|---|---|---|
+| `--accent` | `#3275cd` | steel-azure 500 |
+| `--accent-hover` | `#285ea4` | steel-azure 600 |
+| `--ink` | `#080f1b` | twilight-indigo 950 |
+| `--ink-muted` | `#476385` | wisteria-blue 600 |
+| `--surface` | `#eef2f6` | wisteria-blue 50 |
+| `--hairline` | `rgba(23,42,79,.12)` | twilight-indigo 800 @ 12% |
+| Dashboard sidebar | `#172a4f` | twilight-indigo 800 |
+
+Danger / success / warn stay semantic (red / green / amber).
+
+**Contrast (WCAG AA, 4.5:1 for text):** use `text-accent-ink` (#285ea4) for accent-coloured text; `bg-accent` is for fills with white text (4.6:1). Hero uses `bg-accent-hover` with white text. `--success` is #1b6e31.

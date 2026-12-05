@@ -77,7 +77,7 @@ export function Drawer({ open, onClose, title, side = "right", children }: Props
           >
             <div className="flex items-center justify-between px-6 h-16 shrink-0 border-b border-hairline">
               <h2 className="display text-[17px] font-semibold">{title}</h2>
-              <button onClick={onClose} aria-label={`Close ${title}`} className="grid size-9 place-items-center rounded-full text-muted hover:bg-surface hover:text-ink transition-colors">
+              <button onClick={onClose} aria-label={`Cerrar ${title}`} className="grid size-9 place-items-center rounded-full text-muted hover:bg-surface hover:text-ink transition-colors">
                 <Close />
               </button>
             </div>

@@ -7,9 +7,9 @@ export type Tab = "overview" | "catalog" | "orders" | "users" | "config";
 export type StaffUser = { id: string; name: string; email: string; role: Role; active: boolean; passwordHash: string };
 
 export const ROLES: { id: Role; label: string; blurb: string }[] = [
-  { id: "admin", label: "Admin", blurb: "Full access: users, config, catalog, orders." },
-  { id: "gerente", label: "Gerente", blurb: "Manager: overview, catalog and orders." },
-  { id: "salesperson", label: "Salesperson", blurb: "Orders only." },
+  { id: "admin", label: "Admin", blurb: "Acceso total: usuarios, configuración, catálogo y pedidos." },
+  { id: "gerente", label: "Gerente", blurb: "Gerencia: resumen, catálogo y pedidos." },
+  { id: "salesperson", label: "Vendedor", blurb: "Solo pedidos." },
 ];
 
 const ACCESS: Record<Role, Tab[]> = {

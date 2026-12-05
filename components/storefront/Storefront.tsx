@@ -10,6 +10,8 @@ import { ProductDetail } from "./ProductDetail";
 import { CartDrawer } from "./CartDrawer";
 import { Hero } from "./Hero";
 import { ShowcaseSection } from "./ShowcaseSection";
+import { FaqSection } from "./FaqSection";
+import { ContactSection } from "./ContactSection";
 import { Footer } from "./Footer";
 
 export function Storefront() {
@@ -42,6 +44,8 @@ export function Storefront() {
         <SearchFilterBar {...{ query, setQuery, category, setCategory, sort, setSort }} />
         <ProductGrid items={items} onOpen={setSelected} onReset={reset} />
         <ShowcaseSection />
+        <FaqSection />
+        <ContactSection />
       </main>
       <Footer />
       <MenuDrawer open={menu} onClose={() => setMenu(false)} onCategory={setCategory} />
