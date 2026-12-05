@@ -9,6 +9,7 @@ import { ProductGrid } from "./ProductGrid";
 import { ProductDetail } from "./ProductDetail";
 import { CartDrawer } from "./CartDrawer";
 import { Hero } from "./Hero";
+import { ShowcaseSection } from "./ShowcaseSection";
 import { Footer } from "./Footer";
 
 export function Storefront() {
@@ -23,6 +24,7 @@ export function Storefront() {
   const items = useMemo(() => {
     const q = query.trim().toLowerCase();
     const list = products.filter((p) =>
+      p.published !== false &&
       (category === "All" || p.category === category) &&
       (!q || `${p.name} ${p.subtitle} ${p.description}`.toLowerCase().includes(q)));
     if (sort === "low") return [...list].sort((a, b) => a.price - b.price);
@@ -39,6 +41,7 @@ export function Storefront() {
         <Hero />
         <SearchFilterBar {...{ query, setQuery, category, setCategory, sort, setSort }} />
         <ProductGrid items={items} onOpen={setSelected} onReset={reset} />
+        <ShowcaseSection />
       </main>
       <Footer />
       <MenuDrawer open={menu} onClose={() => setMenu(false)} onCategory={setCategory} />

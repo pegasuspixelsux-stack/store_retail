@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Drawer } from "@/components/ui/Drawer";
-import { ProductArt } from "@/components/ui/ProductArt";
+import { ProductImage } from "@/components/ui/ProductImage";
 import { Minus, Plus, Check } from "@/components/ui/Icons";
 import { money } from "@/lib/format";
 import { useStore } from "@/lib/store";
@@ -37,7 +37,7 @@ export function CartDrawer({ open, onClose }: { open: boolean; onClose: () => vo
           <ul className="flex-1 divide-y divide-hairline overflow-y-auto px-6">
             {lines.map(({ id, qty, p }) => (
               <li key={id} className="flex gap-4 py-5">
-                <div className="size-20 shrink-0 rounded-xl bg-surface"><ProductArt category={p.category} tint={p.tint} slug={p.slug} className="h-full w-full p-2" /></div>
+                <div className="size-20 shrink-0 overflow-hidden rounded-xl bg-surface"><ProductImage p={p} artClassName="p-2" /></div>
                 <div className="flex min-w-0 flex-1 flex-col">
                   <div className="flex justify-between gap-3">
                     <p className="truncate text-[15px] font-semibold">{p.name}</p>

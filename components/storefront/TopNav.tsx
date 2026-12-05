@@ -3,10 +3,16 @@ import Link from "next/link";
 import { useStore } from "@/lib/store";
 import { Bag, Menu, User } from "@/components/ui/Icons";
 
-export function Wordmark({ className = "" }: { className?: string }) {
+export function Wordmark({ className = "", compact = false }: { className?: string; compact?: boolean }) {
+  const { settings } = useStore();
   return (
-    <Link href="/" className={`display text-[19px] font-semibold tracking-tight ${className}`} aria-label="Form home">
-      Form<span className="text-accent">.</span>
+    <Link href="/" className={`display text-[19px] font-semibold tracking-tight ${className}`} aria-label={`${settings.storeName} home`}>
+      {compact ? (settings.logo
+        ? /* eslint-disable-next-line @next/next/no-img-element */ <img src={settings.logo} alt="" className="size-8 rounded-md object-contain" />
+        : <>{settings.storeName.charAt(0).toUpperCase()}<span className="text-accent">.</span></>)
+      : <>
+      {settings.logo && /* eslint-disable-next-line @next/next/no-img-element */ <img src={settings.logo} alt="" className="mr-2 inline-block size-7 rounded-md object-contain align-[-6px]" />}
+      {settings.storeName}<span className="text-accent">.</span></>}
     </Link>
   );
 }

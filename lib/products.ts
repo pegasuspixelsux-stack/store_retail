@@ -11,6 +11,8 @@ export type Product = {
   category: Category;
   stock: number;
   tint: string;
+  image?: string;
+  published?: boolean; // undefined = published
 };
 
 export const SEED_PRODUCTS: Product[] = [

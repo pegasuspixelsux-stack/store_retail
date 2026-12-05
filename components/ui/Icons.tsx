@@ -13,3 +13,14 @@ export const Sliders = ({ className }: P) => (<svg {...base} className={classNam
 export const Chevron = ({ className }: P) => (<svg {...base} className={className}><path d="m6 9 6 6 6-6" /></svg>);
 export const Check = ({ className }: P) => (<svg {...base} className={className}><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>);
 export const Trash = ({ className }: P) => (<svg {...base} className={className}><path d="M4 7h16M9 7V4.5h6V7M6.5 7l.8 12.5h9.4L17.5 7" /></svg>);
+export const Overview = ({ className }: P) => (<svg {...base} className={className}><rect x="4" y="4" width="6.5" height="6.5" rx="1.5" /><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5" /><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5" /><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5" /></svg>);
+export const Box = ({ className }: P) => (<svg {...base} className={className}><path d="M12 3 4 7v10l8 4 8-4V7l-8-4Z" /><path d="m4 7 8 4 8-4M12 11v10" /></svg>);
+export const Receipt = ({ className }: P) => (<svg {...base} className={className}><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z" /><path d="M9 8h6M9 12h6" /></svg>);
+export const Users = ({ className }: P) => (<svg {...base} className={className}><circle cx="9" cy="8.5" r="3" /><path d="M3.5 19c.6-3 2.7-4.5 5.5-4.5s4.9 1.5 5.5 4.5" /><path d="M15.5 5.8a3 3 0 0 1 0 5.4M17.5 14.7c1.7.5 2.7 1.9 3 4.3" /></svg>);
+export const Gear = ({ className }: P) => (<svg {...base} className={className}><circle cx="12" cy="12" r="3" /><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8" /></svg>);
+export const Storefront = ({ className }: P) => (<svg {...base} className={className}><path d="M4 9.5 5.5 4h13L20 9.5" /><path d="M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0M5.5 12.5V20h13v-7.5" /></svg>);
+export const SignOut = ({ className }: P) => (<svg {...base} className={className}><path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9" /></svg>);
+export const PanelLeft = ({ className }: P) => (<svg {...base} className={className}><rect x="3.5" y="4.5" width="17" height="15" rx="2.5" /><path d="M9.5 4.5v15" /></svg>);
+export const Pencil = ({ className }: P) => (<svg {...base} className={className}><path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17v3Z" /><path d="m14 7 3 3" /></svg>);
+export const ListView = ({ className }: P) => (<svg {...base} className={className}><path d="M9 7h11M9 12h11M9 17h11" /><circle cx="5" cy="7" r=".6" /><circle cx="5" cy="12" r=".6" /><circle cx="5" cy="17" r=".6" /></svg>);
+export const TilesView = ({ className }: P) => (<svg {...base} className={className}><rect x="4" y="4" width="6.5" height="6.5" rx="1.5" /><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5" /><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5" /><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5" /></svg>);

@@ -1,6 +1,6 @@
 "use client";
 import { Drawer } from "@/components/ui/Drawer";
-import { ProductArt } from "@/components/ui/ProductArt";
+import { ProductImage } from "@/components/ui/ProductImage";
 import { money } from "@/lib/format";
 import { useStore } from "@/lib/store";
 import type { Product } from "@/lib/products";
@@ -14,7 +14,7 @@ export function ProductDetail({ product, onClose, onAdded }: { product: Product 
       {p && (
         <div className="grid gap-6 p-6 sm:grid-cols-2">
           <div className="aspect-square rounded-2xl bg-surface">
-            <ProductArt category={p.category} tint={p.tint} slug={p.slug} className="h-full w-full p-[14%]" />
+            <ProductImage p={p} artClassName="p-[14%]" />
           </div>
           <div className="flex flex-col">
             <p className="text-[13px] font-medium text-muted">{p.category}</p>

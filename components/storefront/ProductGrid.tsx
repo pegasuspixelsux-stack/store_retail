@@ -4,11 +4,11 @@ import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import { useStore } from "@/lib/store";
 import type { Product } from "@/lib/products";
 import { money } from "@/lib/format";
-import { ProductArt } from "@/components/ui/ProductArt";
+import { ProductImage } from "@/components/ui/ProductImage";
 import { Plus } from "@/components/ui/Icons";
 
 function Card({ p, onOpen }: { p: Product; onOpen: (p: Product) => void }) {
-  const { addToCart } = useStore();
+  const { addToCart, settings } = useStore();
   const sold = p.stock <= 0;
   return (
     <motion.li
@@ -19,9 +19,9 @@ function Card({ p, onOpen }: { p: Product; onOpen: (p: Product) => void }) {
     >
       <button onClick={() => onOpen(p)} className="block w-full text-left" aria-label={`View ${p.name}`}>
         <div className="relative aspect-square overflow-hidden rounded-2xl bg-[#e8e8ed]">
-          <ProductArt category={p.category} tint={p.tint} slug={p.slug} className="h-full w-full p-[7%] transition-transform duration-500 ease-out group-hover:scale-[1.05] motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
+          <ProductImage p={p} artClassName="p-[7%]" className="transition-transform duration-500 ease-out group-hover:scale-[1.05] motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
           {sold && <span className="absolute left-3 top-3 rounded-full bg-white px-2.5 py-1 text-[12px] font-medium text-muted">Sold out</span>}
-          {!sold && p.stock <= 5 && <span className="absolute left-3 top-3 rounded-full bg-white px-2.5 py-1 text-[12px] font-medium text-warn">Only {p.stock} left</span>}
+          {!sold && settings.showLowStockBadge && p.stock <= settings.lowStockThreshold && <span className="absolute left-3 top-3 rounded-full bg-white px-2.5 py-1 text-[12px] font-medium text-warn">Only {p.stock} left</span>}
         </div>
         <div className="mt-1.5 px-0.5">
           <h3 className="text-[16px] font-semibold leading-snug">{p.name}</h3>

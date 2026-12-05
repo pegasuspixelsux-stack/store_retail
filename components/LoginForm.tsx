@@ -5,12 +5,11 @@ import { motion } from "motion/react";
 import { useStore } from "@/lib/store";
 import { Wordmark } from "@/components/storefront/TopNav";
 import { Eye, EyeOff } from "@/components/ui/Icons";
-
-const DEMO = { email: "admin@form.store", password: "demo1234" };
+import { DEMO_ACCOUNTS, DEMO_PASSWORD, roleLabel } from "@/lib/auth";
 
 export function LoginForm() {
   const router = useRouter();
-  const { signIn } = useStore();
+  const { login } = useStore();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [show, setShow] = useState(false);
@@ -28,8 +27,7 @@ export function LoginForm() {
     if (!/^\S+@\S+\.\S+$/.test(email) || password.length < 6) return;
     setBusy(true);
     setTimeout(() => {
-      if (email.toLowerCase() === DEMO.email && password === DEMO.password) {
-        signIn(email.toLowerCase());
+      if (login(email, password)) {
         router.push("/dashboard");
       } else {
         setBusy(false);
@@ -82,12 +80,16 @@ export function LoginForm() {
             {busy ? "Signing in…" : "Sign in"}
           </button>
 
-          <button type="button" onClick={() => { setEmail(DEMO.email); setPassword(DEMO.password); setError(""); }}
-            className="mt-3 w-full text-center text-[13px] text-accent hover:underline">
-            Use demo credentials
-          </button>
+          <div className="mt-5 border-t border-hairline pt-4">
+            <p className="text-[12px] text-muted">Demo accounts (password {DEMO_PASSWORD})</p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {DEMO_ACCOUNTS.map((a) => (
+                <button key={a.email} type="button" onClick={() => { setEmail(a.email); setPassword(DEMO_PASSWORD); setError(""); }}
+                  className="h-9 rounded-full bg-surface px-3.5 text-[13px] font-medium hover:bg-black/5">{roleLabel(a.role)}</button>
+              ))}
+            </div>
+          </div>
         </form>
-        <p className="mt-6 text-center text-[13px] text-muted">Demo: {DEMO.email} / {DEMO.password}</p>
       </motion.div>
     </main>
   );
