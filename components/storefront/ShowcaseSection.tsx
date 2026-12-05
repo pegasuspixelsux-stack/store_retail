@@ -21,7 +21,7 @@ export function ShowcaseSection() {
           {heading && (
             <h2 className="lg:hidden">
               <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="showcase-body"
-                className="flex min-h-11 w-full items-center justify-between gap-4 py-2 text-left text-[16px] font-semibold">
+                className="flex min-h-12 w-full items-center justify-between gap-4 py-2 text-left text-[16px] font-semibold">
                 {heading}
                 <Chevron className={`size-5 shrink-0 text-muted transition-transform duration-300 motion-reduce:transition-none ${open ? "rotate-180" : ""}`} />
               </button>

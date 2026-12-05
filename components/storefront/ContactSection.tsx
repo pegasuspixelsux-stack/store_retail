@@ -32,7 +32,7 @@ export function ContactSection() {
     if (via === "email") window.location.href = `mailto:${email}?subject=${encodeURIComponent(`Mensaje de ${name.trim() || "un cliente"}`)}&body=${encodeURIComponent(text())}`;
     else window.open(`https://wa.me/${wa}?text=${encodeURIComponent(text())}`, "_blank", "noopener,noreferrer");
   };
-  const link = "text-[16px] font-medium hover:text-accent-ink";
+  const link = "flex min-h-12 items-center text-[16px] font-medium hover:text-accent-ink lg:inline lg:min-h-0";
   const hasInfo = email || phone || wa;
   const canSend = !!(email || wa);
 
@@ -57,7 +57,7 @@ export function ContactSection() {
           {hours && <Block id="ct-hrs" title="Horario"><p className="whitespace-pre-line text-[16px] tabular-nums">{hours}</p></Block>}
           {hasInfo && (
             <Block id="ct-info" title="Datos de contacto">
-              <ul className="space-y-2">
+              <ul className="lg:space-y-2">
                 {email && <li><a href={`mailto:${email}`} className={link}>{email}</a></li>}
                 {phone && <li><a href={`tel:${phone.replace(/[^\d+]/g, "")}`} className={link}>{phone}</a></li>}
                 {wa && <li><a href={`https://wa.me/${wa}`} target="_blank" rel="noopener noreferrer" className={link}>WhatsApp: {s.whatsapp}</a></li>}
@@ -78,8 +78,8 @@ export function ContactSection() {
               <textarea id="ct-msg" rows={4} value={msg} onChange={(e) => { setMsg(e.target.value); setErr(""); }} aria-invalid={!!err} aria-describedby={err ? "ct-err" : undefined} className={`${field} py-3`} />
               {err && <p id="ct-err" role="alert" className="mt-1.5 text-[13px] text-danger">{err}</p>}
               <div className="mt-5 flex flex-col gap-2 sm:flex-row">
-                {email && <button type="button" onClick={() => send("email")} className="h-24 flex-1 rounded-full lg:h-12 bg-accent text-[15px] font-medium text-white transition-[background-color,transform] hover:bg-accent-hover active:scale-[0.98]">Enviar por email</button>}
-                {wa && <button type="button" onClick={() => send("wa")} className="h-24 flex-1 rounded-full lg:h-12 bg-surface text-[15px] font-medium transition-[background-color,transform] hover:bg-black/5 active:scale-[0.98]">Enviar por WhatsApp</button>}
+                {email && <button type="button" onClick={() => send("email")} className="h-12 w-full shrink-0 rounded-full sm:flex-1 bg-accent text-[15px] font-medium text-white transition-[background-color,transform] hover:bg-accent-hover active:scale-[0.98]">Enviar por email</button>}
+                {wa && <button type="button" onClick={() => send("wa")} className="h-12 w-full shrink-0 rounded-full sm:flex-1 bg-surface text-[15px] font-medium transition-[background-color,transform] hover:bg-black/5 active:scale-[0.98]">Enviar por WhatsApp</button>}
               </div>
               <p className="mt-3 text-[12px] text-muted">Abre tu app de email o WhatsApp con el mensaje listo para enviar.</p>
             </form>

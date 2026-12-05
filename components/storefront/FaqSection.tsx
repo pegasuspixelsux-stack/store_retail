@@ -18,7 +18,7 @@ export function FaqSection() {
         <div>
           <h2 className="lg:hidden">
             <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="faq-body"
-              className="flex min-h-11 w-full items-center justify-between gap-4 py-2 text-left text-[16px] font-semibold">
+              className="flex min-h-12 w-full items-center justify-between gap-4 py-2 text-left text-[16px] font-semibold">
               Preguntas frecuentes
               <Chevron className={`size-5 shrink-0 text-muted transition-transform duration-300 motion-reduce:transition-none ${open ? "rotate-180" : ""}`} />
             </button>
@@ -38,7 +38,7 @@ export function FaqSection() {
                   <li key={f.id} className="border-t border-hairline first:border-t-0 lg:first:border-t">
                     <h3>
                       <button type="button" onClick={() => setOpenQ(isOpen ? null : f.id)} aria-expanded={isOpen} aria-controls={`faq-${f.id}`}
-                        className="flex min-h-11 w-full items-center justify-between gap-4 py-2 text-left text-[14px] font-semibold sm:min-h-12 sm:py-3 sm:text-[17px]">
+                        className="flex min-h-12 w-full items-center justify-between gap-4 py-2 text-left text-[14px] font-semibold sm:py-3 sm:text-[17px]">
                         {f.q}
                         <Chevron className={`size-5 shrink-0 text-muted transition-transform duration-300 motion-reduce:transition-none ${isOpen ? "rotate-180" : ""}`} />
                       </button>
