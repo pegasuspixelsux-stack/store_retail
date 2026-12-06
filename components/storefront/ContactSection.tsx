@@ -37,7 +37,7 @@ export function ContactSection() {
   const canSend = !!(email || wa);
 
   return (
-    <section id="contacto" aria-label="Contacto" className="mx-auto w-full max-w-[1280px] scroll-mt-20 px-5 pb-4 sm:px-8 lg:pb-36">
+    <section id="contacto" aria-label="Contacto" className="mx-auto w-full max-w-[1440px] scroll-mt-20 px-5 pb-4 sm:px-8 lg:pb-36">
       <div className="border-t border-hairline lg:border-0">
       <h2 className="lg:hidden">
         <button type="button" onClick={() => setAll((o) => !o)} aria-expanded={all} aria-controls="contact-body"

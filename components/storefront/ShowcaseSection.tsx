@@ -14,7 +14,7 @@ export function ShowcaseSection() {
   const wrap = `grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none lg:grid-rows-[1fr] ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`;
   return (
     <section aria-label={heading || "Nosotros"} className="mb-4 w-full py-0 lg:mb-36 lg:bg-steel-50 lg:py-28">
-      <div className="mx-auto w-full max-w-[1280px] px-5 sm:px-8">
+      <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8">
       <div className="border-t border-hairline lg:grid lg:grid-cols-2 lg:items-center lg:gap-20 lg:border-0">
         <div>
           {heading && <h2 className="display hidden text-[40px] font-semibold leading-[1.1] tracking-tight lg:block">{heading}</h2>}

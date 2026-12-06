@@ -22,7 +22,7 @@ export function TopNav({ onMenu, onCart }: { onMenu: () => void; onCart: () => v
   const btn = "relative grid size-10 place-items-center rounded-full text-ink hover:bg-surface transition-colors";
   return (
     <header className="sticky top-0 z-40 border-b border-hairline bg-white/75 backdrop-blur-md supports-[backdrop-filter]:bg-white/70">
-      <div className="mx-auto flex h-14 max-w-[1280px] items-center justify-between px-5 sm:px-8">
+      <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between px-5 sm:px-8">
         <Wordmark />
         <div className="flex items-center gap-1">
           <Link href={user ? "/dashboard" : "/login"} className={`${btn} sm:w-auto sm:px-3 sm:gap-2 sm:flex text-[13px] font-medium`} aria-label={user ? "Panel" : "Iniciar sesión"}>

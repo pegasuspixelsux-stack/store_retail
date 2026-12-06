@@ -38,7 +38,7 @@ export function Hero() {
 
   return (
     <section aria-label="Introducción" className="flex min-h-[50vh] w-full items-center bg-accent-hover text-white">
-      <div className="mx-auto w-full max-w-[1280px] px-5 py-20 sm:px-8 sm:py-28">
+      <div className="mx-auto w-full max-w-[1440px] px-5 py-20 sm:px-8 sm:py-28">
         {s.heroEyebrow.trim() && <p className="mb-5 text-[13px] font-semibold uppercase tracking-[0.14em] text-white/90">{s.heroEyebrow}</p>}
         <h1 className="display text-[40px] font-semibold leading-[1.05] tracking-[-0.02em] sm:text-[64px]">
           Objetos cotidianos,<br /> bien pensados.

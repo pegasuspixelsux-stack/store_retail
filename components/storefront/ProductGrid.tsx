@@ -67,7 +67,7 @@ export function ProductGrid({ items, onOpen, onReset }: { items: Product[]; onOp
   const pbtn = "grid h-10 min-w-10 place-items-center rounded-full px-3 text-[14px] font-medium tabular-nums transition-colors";
 
   return (
-    <section ref={top} aria-label="Productos" className="mx-auto w-full max-w-[1280px] flex-1 px-2 pb-10 pt-10 sm:px-8 sm:pb-36 sm:pt-12">
+    <section ref={top} aria-label="Productos" className="mx-auto w-full max-w-[1440px] flex-1 px-2 pb-10 pt-10 sm:px-8 sm:pb-36 sm:pt-12">
       <div className="mb-6 flex items-center justify-between px-3 sm:mb-8 sm:px-0">
         <p className="text-[14px] text-muted" aria-live="polite">{items.length > size ? `Mostrando ${start + 1}–${end} de ${items.length} productos` : `${items.length} ${items.length === 1 ? "producto" : "productos"}`}</p>
         <div role="group" aria-label="Diseño de la grilla" className="flex items-center gap-1 rounded-full bg-surface p-1 lg:hidden">

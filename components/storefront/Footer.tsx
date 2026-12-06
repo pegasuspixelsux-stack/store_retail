@@ -15,7 +15,7 @@ export function Footer() {
   const digits = (v: string) => v.replace(/\D/g, "");
   return (
     <footer className="border-t border-hairline bg-surface">
-      <div className="mx-auto max-w-[1280px] px-5 py-16 sm:px-8 sm:py-20">
+      <div className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 sm:py-20">
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-5">
           <div className="col-span-2 md:col-span-1">
             <Wordmark />

@@ -15,7 +15,7 @@ type Props = {
 export function SearchFilterBar({ query, setQuery, category, setCategory, sort, setSort }: Props) {
   const [open, setOpen] = useState(false);
   return (
-    <section aria-label="Búsqueda y filtros" className="mx-auto w-full max-w-[1280px] px-5 pt-12 sm:px-8 sm:pt-16">
+    <section aria-label="Búsqueda y filtros" className="mx-auto w-full max-w-[1440px] px-5 pt-12 sm:px-8 sm:pt-16">
 
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:gap-6">
         <div className="relative lg:w-[420px]">

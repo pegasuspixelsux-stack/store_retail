@@ -13,7 +13,7 @@ export function FaqSection() {
 
   const h = "display text-[28px] font-semibold leading-tight tracking-tight text-balance sm:text-[34px] lg:text-[40px]";
   return (
-    <section id="faq" aria-label="Preguntas frecuentes" className="mx-auto w-full max-w-[1280px] scroll-mt-20 px-5 pb-4 sm:px-8 lg:pb-36">
+    <section id="faq" aria-label="Preguntas frecuentes" className="mx-auto w-full max-w-[1440px] scroll-mt-20 px-5 pb-4 sm:px-8 lg:pb-36">
       <div className="border-t border-hairline lg:grid lg:grid-cols-[1fr_1.6fr] lg:gap-20 lg:border-0">
         <div>
           <h2 className="lg:hidden">
